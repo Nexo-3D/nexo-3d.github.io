@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo 3D - Soluciones en 3D</title>
+    <meta name="description" content="Nexo 3D - Soluciones en 3D. Cartelería, letras corpóreas, trofeos, medallas y piezas personalizadas impresas en 3D. Formosa, envíos al norte del país.">
+    <link rel="icon" type="image/png" href="img/marca/N_nexo.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO: logo chico a la izquierda y menú a la derecha. Queda fijo arriba al bajar -->
+    <header id="header">
+        <a href="index.html">
+            <img src="img/marca/logo_horizontal.jpg" alt="Nexo 3D Logo" class="main-logo">
+        </a>
+        <nav>
+            <a href="index.html" class="activo">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="#como-trabajamos">Cómo trabajamos</a>
+            <a href="#materiales">Materiales</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- ENTRADA (HERO): ocupa toda la pantalla al abrir la página -->
+    <section class="hero" id="hero">
+
+        <!-- Cubitos 3D flotando de fondo (los crea el JavaScript) -->
+        <div class="cubos" id="cubos"></div>
+
+        <!-- La N en 3D: el JavaScript copia la imagen en 24 capas apiladas.
+             Gira sola, flota, sigue al mouse y tiene sombra en el piso -->
+        <div class="hero-logo" id="heroLogo">
+            <div class="n3d" id="n3d">
+                <img class="n-capa n-frente" src="img/marca/N_nexo.png" alt="N de Nexo 3D">
+            </div>
+            <div class="n-sombra"></div>
+        </div>
+
+        <div class="hero-texto">
+            <!-- El título se "imprime" capa por capa; la línea brillante es la boquilla de la impresora -->
+            <div class="titulo-impresion">
+                <h1 class="hero-titulo">NEXO <span>3D</span></h1>
+                <span class="boquilla"></span>
+            </div>
+            <!-- El JavaScript escribe este texto letra por letra -->
+            <p class="hero-slogan" id="slogan" data-texto="Soluciones en 3D">Soluciones en 3D</p>
+            <div class="hero-botones">
+                <a href="catalogo.html" class="hero-boton">Ver catálogo</a>
+                <a href="#nosotros" class="hero-boton hero-boton-secundario">Conocenos</a>
+            </div>
+        </div>
+
+        <!-- Flechita que invita a bajar -->
+        <a href="#nosotros" class="scroll-flecha" aria-label="Bajar">⌄</a>
+    </section>
+
+    <main>
+
+        <!-- QUIÉNES SOMOS: mitad foto, mitad texto -->
+        <section id="nosotros" class="nosotros">
+            <div class="nosotros-foto reveal">
+                <img src="img/productos/Caballo_de_Troya.jpg" alt="Impresora 3D de Nexo con una figura recién impresa">
+                <span class="nosotros-etiqueta">Imprimiendo</span>
+            </div>
+            <div class="nosotros-texto reveal">
+                <span class="mini-titulo">Impresión 3D en Formosa</span>
+                <h2>Quiénes somos</h2>
+                <p>
+                    En Nexo 3D transformamos ideas en piezas reales. Diseñamos e imprimimos
+                    en 3D cartelería y letras corpóreas para empresas, trofeos y medallas
+                    para eventos, artículos de colección y proyectos a medida.
+                </p>
+                <p>
+                    Trabajamos desde Formosa y hacemos envíos a todo el norte del país.
+                </p>
+                <a href="catalogo.html" class="hero-boton boton-catalogo">Ver nuestros trabajos ➔</a>
+            </div>
+        </section>
+
+        <!-- CÓMO TRABAJAMOS: 5 pasos unidos por una línea que se "imprime" al bajar -->
+        <section id="como-trabajamos" class="reveal">
+            <span class="mini-titulo centrado-bloque">Paso a paso</span>
+            <h2>Cómo trabajamos</h2>
+            <div class="pasos">
+                <div class="pasos-linea"></div>
+                <div class="paso">
+                    <span class="paso-numero">1</span>
+                    <h3>Nos contás tu idea</h3>
+                    <p>Con una foto, un dibujo o una descripción de lo que necesitás.</p>
+                </div>
+                <div class="paso">
+                    <span class="paso-numero">2</span>
+                    <h3>Lo diseñamos</h3>
+                    <p>Armamos el modelo en 3D y te pasamos el presupuesto.</p>
+                </div>
+                <div class="paso paso-destacado">
+                    <span class="paso-numero">3</span>
+                    <h3>Confirmás con el 50%</h3>
+                    <p>Abonás la mitad como seña y arrancamos a imprimir.</p>
+                </div>
+                <div class="paso">
+                    <span class="paso-numero">4</span>
+                    <h3>Lo imprimimos</h3>
+                    <p>Capa por capa, con terminaciones prolijas y duraderas.</p>
+                </div>
+                <div class="paso">
+                    <span class="paso-numero">5</span>
+                    <h3>Te lo entregamos</h3>
+                    <p>Abonás el resto y te lo llevamos o enviamos al norte del país.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIALES: PLA para interior y PETG para exterior -->
+        <section id="materiales" class="materiales">
+            <span class="mini-titulo centrado-bloque reveal">Con qué imprimimos</span>
+            <h2 class="reveal">Nuestros materiales</h2>
+            <p class="section-subtitle reveal">
+                Elegimos el material según dónde va a estar tu pieza. Pasá el mouse (o tocá) cada tarjeta.
+            </p>
+
+            <div class="materiales-grid">
+
+                <article class="material material-pla reveal">
+                    <div class="material-encabezado">
+                        <span class="material-sigla">PLA</span>
+                        <span class="material-etiqueta">🏠 Interior</span>
+                    </div>
+                    <h3>Ácido poliláctico</h3>
+                    <p class="material-desc">
+                        Un plástico de origen vegetal (se hace a partir de almidón de maíz o caña de azúcar).
+                        Es el más usado en impresión 3D porque logra mucho detalle y colores muy vivos.
+                    </p>
+                    <ul class="material-lista">
+                        <li>✔ Gran nivel de detalle y terminación prolija</li>
+                        <li>✔ Muchísimos colores, incluso dorado, plateado y brillantes</li>
+                        <li>✔ Rígido y liviano</li>
+                        <li>✖ No le gusta el sol directo ni el calor fuerte</li>
+                    </ul>
+                    <p class="material-ideal"><strong>Ideal para:</strong> letreros dentro del local, trofeos, medallas, figuras, pochocleras y decoración.</p>
+                </article>
+
+                <article class="material material-petg reveal">
+                    <div class="material-encabezado">
+                        <span class="material-sigla">PETG</span>
+                        <span class="material-etiqueta">☀️ Exterior</span>
+                    </div>
+                    <h3>Tereftalato de polietileno glicol</h3>
+                    <p class="material-desc">
+                        De la misma familia que el plástico de las botellas (PET).
+                        Es más resistente y aguanta mejor la intemperie que el PLA.
+                    </p>
+                    <ul class="material-lista">
+                        <li>✔ Resiste mejor el sol, la lluvia y la humedad</li>
+                        <li>✔ Aguanta más temperatura sin deformarse</li>
+                        <li>✔ Más resistente a golpes (es menos quebradizo)</li>
+                        <li>✔ Ideal para piezas que van a estar afuera</li>
+                    </ul>
+                    <p class="material-ideal"><strong>Ideal para:</strong> carteles en fachadas, letras corpóreas exteriores y piezas que reciben sol.</p>
+                </article>
+
+            </div>
+
+            <p class="materiales-nota reveal">
+                ¿No sabés cuál te conviene? <a class="wa-link" target="_blank">Consultanos por WhatsApp</a> y te asesoramos.
+            </p>
+        </section>
+
+        <!-- FRANJA CON FOTO DE FONDO: queda quieta mientras la página se mueve -->
+        <section class="franja-3d">
+            <div class="franja-contenido reveal">
+                <p class="franja-frase">Cada pieza se construye <span>capa por capa</span></p>
+                <p class="franja-sub">Impresoras 3D trabajando todos los días en tus proyectos</p>
+            </div>
+        </section>
+
+        <!-- CATEGORÍAS -->
+        <section id="portadas-categorias">
+            <h2 class="reveal">Nuestras Categorías</h2>
+            <p class="section-subtitle reveal">Elegí una categoría para explorar todos nuestros productos</p>
+
+            <div class="product-grid">
+
+                <div class="product-card product-card-futbol reveal">
+                    <h3>⚽ Colección Fútbol</h3>
+                    <a href="catalogo.html#futbol">
+                        <img src="img/productos/Vaso_Chopero.jpg" alt="Vaso chopero del Mundial">
+                    </a>
+                    <p class="product-desc">Vasos choperos, porta latas, cajas coleccionables y más.</p>
+                    <a href="catalogo.html#futbol" class="product-tag product-tag-futbol">Ver trabajos ➔</a>
+                </div>
+
+                <div class="product-card product-card-carteles reveal">
+                    <h3>📐 Cartelería y Logos</h3>
+                    <a href="catalogo.html#carteles">
+                        <img src="img/productos/Logo_Sedema.jpg" alt="Logo corpóreo de Sedema">
+                    </a>
+                    <p class="product-desc">Diseños corporativos y letras corpóreas personalizadas.</p>
+                    <a href="catalogo.html#carteles" class="product-tag product-tag-carteles">Ver trabajos ➔</a>
+                </div>
+
+                <div class="product-card product-card-trofeos reveal">
+                    <h3>🏆 Trofeos y Medallas</h3>
+                    <a href="catalogo.html#trofeos">
+                        <img src="img/productos/Trofeos_Padel.jpg" alt="Trofeos de pádel">
+                    </a>
+                    <p class="product-desc">Trofeos, medallas y reconocimientos personalizados para tus eventos.</p>
+                    <a href="catalogo.html#trofeos" class="product-tag product-tag-trofeos">Ver trabajos ➔</a>
+                </div>
+
+                <div class="product-card product-card-pochocleras reveal">
+                    <h3>🍿 Pochocleras</h3>
+                    <a href="catalogo.html#pochocleras">
+                        <img src="img/productos/Pochocleras_Portada.jpg" alt="Pochoclera personalizada">
+                    </a>
+                    <p class="product-desc">Pochocleras personalizadas con tus personajes favoritos.</p>
+                    <a href="catalogo.html#pochocleras" class="product-tag product-tag-pochocleras">Ver trabajos ➔</a>
+                </div>
+
+                <div class="product-card product-card-personalizados reveal">
+                    <h3>💡 Personalizados</h3>
+                    <a href="catalogo.html#personalizados">
+                        <img src="img/productos/Caja_Nexo.jpg" alt="Caja personalizada Nexo">
+                    </a>
+                    <p class="product-desc">Trabajos únicos, hechos a medida de tu idea.</p>
+                    <a href="catalogo.html#personalizados" class="product-tag product-tag-personalizados">Ver trabajos ➔</a>
+                </div>
+
+            </div>
+
+            <div class="centrado reveal">
+                <a href="catalogo.html" class="hero-boton boton-catalogo">Ver catálogo completo ➔</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Botones flotantes de Instagram y WhatsApp -->
+    <a class="ig-flotante ig-link" target="_blank" aria-label="Seguinos en Instagram">📷</a>
+    <a class="wa-flotante" target="_blank" aria-label="Escribinos por WhatsApp">💬</a>
+
+    <footer id="contacto">
+        <p>¿Tenés un proyecto en mente? ¡Hablemos!</p>
+        <p class="footer-redes">
+            <a class="wa-link" target="_blank">💬 Escribinos por WhatsApp</a>
+            <a class="ig-link ig-texto" target="_blank">📷 @n.e.x.o.3d</a>
+        </p>
+        <p>📍 Formosa capital, Argentina · Envíos a todo el norte del país</p>
+    </footer>
+
+    <!-- El JavaScript va al final, cuando todo el HTML ya está cargado -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Nexo 3D</title>
+    <meta name="description" content="Nexo 3D - Soluciones en 3D. Cartelería, letras corpóreas, trofeos, medallas y piezas personalizadas impresas en 3D. Formosa, envíos al norte del país.">
+    <link rel="icon" type="image/png" href="img/marca/N_nexo.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header id="header">
+        <a href="index.html">
+            <img src="img/marca/logo_horizontal.jpg" alt="Nexo 3D Logo" class="main-logo">
+        </a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html" class="activo">Catálogo</a>
+            <a href="index.html#como-trabajamos">Cómo trabajamos</a>
+            <a href="index.html#materiales">Materiales</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="catalogo-encabezado">
+            <h1>Nuestro Catálogo</h1>
+            <p class="section-subtitle">
+                Todo lo que hacemos en un solo lugar. Tocá una foto para verla en grande
+                y consultanos por WhatsApp lo que te guste.
+            </p>
+
+            <!-- Buscador -->
+            <input type="search" id="buscador" class="buscador" placeholder="🔍 Buscar: cartel, medalla, pochoclera...">
+
+            <!-- Botones de filtro: el JavaScript los completa con la cantidad de cada uno -->
+            <div class="filtros" id="filtros">
+                <button class="filtro activo" data-categoria="todos">Todos</button>
+                <button class="filtro" data-categoria="futbol">⚽ Fútbol</button>
+                <button class="filtro" data-categoria="carteles">📐 Cartelería</button>
+                <button class="filtro" data-categoria="trofeos">🏆 Trofeos</button>
+                <button class="filtro" data-categoria="pochocleras">🍿 Pochocleras</button>
+                <button class="filtro" data-categoria="personalizados">💡 Personalizados</button>
+            </div>
+        </section>
+
+        <!-- Acá el JavaScript "dibuja" todas las tarjetas a partir de productos.js -->
+        <div class="catalogo-grid" id="catalogo"></div>
+
+        <p class="sin-resultados" id="sinResultados">
+            No encontramos nada con esa búsqueda. ¡Escribinos y lo hacemos a medida!
+        </p>
+
+    </main>
+
+    <!-- VISOR DE FOTOS (lightbox): está oculto hasta que tocás una foto -->
+    <div class="visor" id="visor">
+        <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar">✕</button>
+        <button class="visor-flecha visor-anterior" id="visorAnterior" aria-label="Anterior">‹</button>
+
+        <div class="visor-contenido">
+            <img id="visorImagen" src="" alt="">
+            <!-- Miniaturas: aparecen solo si el producto tiene varias fotos -->
+            <div class="visor-miniaturas" id="visorMiniaturas"></div>
+            <div class="visor-info">
+                <h3 id="visorNombre"></h3>
+                <p id="visorDescripcion"></p>
+                <a id="visorWhatsapp" class="boton-whatsapp" target="_blank">💬 Consultar por WhatsApp</a>
+            </div>
+        </div>
+
+        <button class="visor-flecha visor-siguiente" id="visorSiguiente" aria-label="Siguiente">›</button>
+    </div>
+
+    <!-- Botones flotantes de Instagram y WhatsApp -->
+    <a class="ig-flotante ig-link" target="_blank" aria-label="Seguinos en Instagram">📷</a>
+    <a class="wa-flotante" target="_blank" aria-label="Escribinos por WhatsApp">💬</a>
+
+    <footer id="contacto">
+        <p>¿Tenés un proyecto en mente? ¡Hablemos!</p>
+        <p class="footer-redes">
+            <a class="wa-link" target="_blank">💬 Escribinos por WhatsApp</a>
+            <a class="ig-link ig-texto" target="_blank">📷 @n.e.x.o.3d</a>
+        </p>
+        <p>📍 Formosa capital, Argentina · Envíos a todo el norte del país</p>
+    </footer>
+
+    <!-- El orden importa: primero los datos, después el código que los usa -->
+    <script src="js/script.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/catalogo.js"></script>
+</body>
+</html>

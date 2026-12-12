@@ -1,0 +1,1453 @@
+/* 1. Reset Global: Le saca los márgenes que el navegador trae de fábrica */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Estilos del cuerpo de la página (La pantalla general) */
+body {
+    background-color: #292828; /* Color de fondo: gris oscuro tecnológico */
+    color: #ffffff;            /* Color del texto: blanco */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipo de letra */
+    line-height: 1.6;          /* Espaciado entre líneas de texto para que se lea bien */
+}
+
+/* 3. Encabezado y Menú de navegación */
+header {
+    background-color: #10131a;   /* CLAVE: Color exacto del fondo de tu imagen logo_horizontal.jpg para borrar los bordes */
+    padding: 15px 0 20px 0;      /* Espaciado equilibrado arriba y abajo del menú */
+    text-align: center;          
+    border-bottom: 2px solid #dbb226; 
+}
+
+/* Control del Logo principal para que sea más chico y elegante */
+.main-logo {
+    width: 100%;                 /* Se adapta al ancho */
+    max-width: 450px;            /* REDUCIDO: Ahora el logo es más chico y presentado, no gigante */
+    height: auto;                /* Mantiene su proporción perfecta */
+    display: block;
+    margin: 0 auto 15px auto;    /* Lo centra y le da una separación limpia al menú de abajo */
+}
+header h1 {
+    color: #4da6ff; /* Color celeste brillante para el nombre Nexo 3D */
+    margin-bottom: 10px; /* Margen abajo del título para separarlo de los enlaces */
+}
+
+header nav a {
+    color: #ffffff;        /* Enlaces de color blanco */
+    text-decoration: none; /* Le quita el subrayado feo que traen los links por defecto */
+    font-weight: bold;     /* Pone la letra en negrita */
+    padding: 0 10px;       /* Espacio a los costados de cada link para separarlos */
+}
+
+/* Efecto Hover: Qué pasa cuando el usuario pasa el mouse por encima del link */
+header nav a:hover {
+    color: #dbb226; /* El link se vuelve dorado al pasarle el cursor */
+}
+
+/* 4. Contenido Principal (El contenedor de la página) */
+main {
+    padding: 40px 20px;  /* Espacio interno arriba/abajo y a los costados */
+    max-width: 1200px;   /* Ancho máximo de la web en pantallas grandes */
+    margin: 0 auto;      /* Centra todo el contenido en el medio de la pantalla */
+}
+
+section {
+    margin-bottom: 40px; /* Separa las secciones entre sí */
+}
+
+h2 {
+    color: #dbb226;      /* Títulos de secciones en color dorado */
+    margin-bottom: 20px; /* Margen abajo del título */
+    text-align: center;  /* Centra el texto */
+}
+/* =========================================================
+   5. Estructura de Grilla (El Layout organizador)
+========================================================= */
+.product-grid { 
+    display: flex;               
+    flex-wrap: wrap;             
+    justify-content: flex-start; /* Alinea los elementos al inicio de la fila */
+    gap: 20px;                   
+}
+
+
+/* Subtítulos decorativos de las secciones (<p>) */
+.section-subtitle {
+    text-align: center;               /* Centra el texto del subtítulo */
+    color: #aaaaaa;                   /* Color gris claro sutil */
+    font-size: 1rem;                  /* Tamaño de letra equilibrado */
+    margin-bottom: 20px;              /* Separa el subtítulo de las tarjetas */
+}
+
+/* 6. Estructura de la Tarjeta (4 por fila exactas) */
+.product-card {
+    background-color: #1e1e1e;   
+    padding: 15px;              
+    border-radius: 12px;         
+    border: 1px solid #333333;   
+    text-align: center;          
+    
+    /* CÁLCULO CLAVE: CADA TARJETA OCUPA EXACTAMENTE EL 25% MENOS EL ESPACIO DEL GAP */
+    width: calc(25% - 15px);     
+    flex: none;                  /* Desactiva el estiramiento automático */
+
+    display: flex;               
+    flex-direction: column;      
+    justify-content: space-between; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
+}
+
+/* Efecto hover general: Movimiento hacia arriba y sombra de profundidad */
+.product-card:hover {
+    transform: translateY(-5px);     /* Eleva la tarjeta 5px simulando flotación */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Crea una sombra negra suave abajo */
+}
+
+/* Títulos internos de cada producto (<h3>) */
+.product-card h3 {
+    font-size: 1.2rem;                /* Tamaño de letra destacado */
+    color: #ffffff;                   /* Texto blanco */
+    margin-bottom: 5px;               /* Separa el título de la foto */
+}
+
+/* Descripciones de cada producto */
+.product-desc {
+    font-size: 0.9rem;                /* Letra un poco más chica para la descripción */
+    color: #b3b3b3;                   /* Gris intermedio para que no compita con el título */
+    margin-bottom: 15px;              /* Separa el texto de la etiqueta de abajo */
+}
+
+/* Estructura base de la Etiqueta (El Tag accesorio) */
+.product-tag {
+    font-size: 0.75rem;               /* Letra pequeña de formato etiqueta */
+    font-weight: bold;                /* Letra en negrita */
+    padding: 4px 12px;                /* Margen interno para darle forma de píldora */
+    border-radius: 20px;              /* Bordes totalmente circulares */
+    align-self: center;               /* Centra la etiqueta horizontalmente */
+    border: 1px solid transparent;    /* Reserva el espacio del borde para que lo llene el modificador */
+}
+
+/* =========================================================
+   7. Los Modificadores (Identidad Visual de cada Sección)
+========================================================= */
+
+/* --- TUNING SECCIÓN FÚTBOL --- */
+.product-card-futbol:hover {
+    border-color: #dbb226;            /* Al pasar el mouse, el borde se ilumina en DORADO mundial */
+}
+.product-tag-futbol {
+    background-color: #10131a;        /* Fondo oscuro exacto del header */
+    color: #dbb226;                   /* Texto dorado */
+    border-color: #dbb226;            /* Borde dorado */
+}
+
+/* --- TUNING SECCIÓN CARTELERÍA --- */
+.product-card-carteles:hover {
+    border-color: #4da6ff;            /* Al pasar el mouse, el borde se ilumina en CELESTE neón */
+}
+.product-tag-carteles {
+    background-color: #10131a;        /* Fondo oscuro exacto del header */
+    color: #4da6ff;                   /* Texto celeste */
+    border-color: #4da6ff;            /* Borde celeste */
+}
+
+/* =========================================================
+   8. Control de las Imágenes de los productos
+========================================================= */
+.product-card img {
+    width: 100%;                      /* Se adapta al ancho interno de la tarjeta */
+    height: 280px;                    /* Fuerza a que todas las fotos tengan la misma altura */
+    object-fit: cover;                /* Recorta los bordes de la foto para que no se aplaste ni estire */
+    border-radius: 8px;               /* Redondea las esquinas de la imagen */
+    margin: 15px 0;                   /* Separa la foto del título y de la descripción */
+}
+/* Indica al usuario que la foto es clicable */
+.product-card a img {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.product-card a img:hover {
+    opacity: 0.9; /* Le da un toque leve de brillo/brillo al pasar el mouse por la foto */
+}
+/* =========================================================
+   9. Estilos del Pie de Página (Footer)
+========================================================= */
+footer {
+    text-align: center; /* Centra el texto en la pantalla */
+    padding: 30px 20px; /* Le da espacio arriba y abajo para que respire */
+    color: #aaaaaa;     /* Color de texto gris claro sutil */
+}
+/* =========================================================
+   10. ENCABEZADO NUEVO (pisa al de la sección 3)
+   Como está más abajo en el archivo, estas reglas ganan
+========================================================= */
+header {
+    position: sticky;            /* Queda pegado arriba cuando bajás */
+    top: 0;
+    z-index: 100;                /* Siempre por encima del resto */
+    display: flex;
+    justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+    align-items: center;
+    padding: 10px 30px;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main-logo {
+    width: auto;
+    height: 55px;
+    max-width: none;
+    margin: 0;
+    transition: height 0.3s ease;
+}
+
+/* Cuando bajás, el JavaScript le pone la clase "scrolled" al header */
+header.scrolled {
+    padding: 5px 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+header.scrolled .main-logo {
+    height: 42px;
+}
+
+html {
+    scroll-behavior: smooth;     /* Los links con # bajan suave */
+}
+
+section {
+    scroll-margin-top: 90px;     /* Al saltar a una sección, deja lugar para el header fijo */
+}
+
+/* =========================================================
+   11. ENTRADA (HERO)
+========================================================= */
+.hero {
+    min-height: calc(100vh - 80px);  /* Alto de la pantalla menos el header */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 40px 20px;
+    position: relative;              /* Para poder ubicar la flechita abajo */
+    overflow: hidden;                /* Lo que se sale de la caja no se ve */
+    background: radial-gradient(circle at 35% 50%, #16233d 0%, #0c1018 60%);
+    perspective: 1000px;             /* Da profundidad para que la N gire en 3D */
+}
+
+.hero-logo {
+    filter: drop-shadow(0 0 25px rgba(77, 166, 255, 0.55)); /* Brillo celeste */
+    transition: transform 0.15s ease-out;
+}
+
+.hero-logo img {
+    width: 260px;
+    height: auto;
+    display: block;
+    animation: imprimir 2.5s ease-out both,
+               flotar 4s ease-in-out 2.5s infinite;
+}
+
+/* La N aparece de abajo hacia arriba, como capas de impresión */
+@keyframes imprimir {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Sube y baja suavemente */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+.hero-titulo {
+    font-size: clamp(3rem, 9vw, 7rem);   /* Se achica en pantallas chicas */
+    font-weight: 800;
+    letter-spacing: 4px;
+    line-height: 1;
+    color: #ffffff;
+    opacity: 0;
+    animation: aparecer 1s ease-out 1.5s forwards;
+}
+.hero-titulo span {
+    color: #4da6ff;
+}
+
+.hero-slogan {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: #cccccc;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 10px 0 30px;
+    opacity: 0;
+    animation: aparecer 1s ease-out 2s forwards;
+}
+
+.hero-boton {
+    display: inline-block;
+    background-color: #4da6ff;
+    color: #10131a;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    opacity: 0;
+    animation: aparecer 1s ease-out 2.4s forwards;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hero-boton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(77, 166, 255, 0.7);
+}
+
+/* El texto sube un poco mientras aparece */
+@keyframes aparecer {
+    from { opacity: 0; translate: 0 30px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+.scroll-flecha {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    translate: -50% 0;               /* Lo centra exacto */
+    font-size: 2.5rem;
+    color: #4da6ff;
+    text-decoration: none;
+    animation: rebotar 2s ease-in-out infinite;
+}
+@keyframes rebotar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(10px); }
+}
+
+/* =========================================================
+   12. QUIÉNES SOMOS Y CÓMO TRABAJAMOS
+========================================================= */
+main {
+    padding-top: 70px;
+}
+
+.nosotros {
+    max-width: 800px;
+    margin: 0 auto 70px;
+    text-align: center;
+}
+.nosotros p {
+    font-size: 1.15rem;
+    color: #cccccc;
+}
+
+#como-trabajamos {
+    margin-bottom: 70px;
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);  /* 4 columnas iguales */
+    gap: 20px;
+}
+
+.paso {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.paso:hover {
+    transform: translateY(-5px);
+    border-color: #4da6ff;
+}
+
+.paso-numero {
+    display: inline-flex;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;                     /* Círculo */
+    background-color: #4da6ff;
+    color: #10131a;
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+.paso h3 {
+    margin-bottom: 8px;
+}
+.paso p {
+    color: #b3b3b3;
+    font-size: 0.95rem;
+}
+
+/* =========================================================
+   13. APARECER AL BAJAR (lo activa el JavaScript)
+========================================================= */
+.reveal {
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity 0.8s ease, translate 0.8s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+/* Las tarjetas necesitan las dos transiciones: la de aparecer y la del hover */
+.product-card.reveal {
+    transition: opacity 0.8s ease, translate 0.8s ease,
+                transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* =========================================================
+   14. COLORES QUE FALTABAN (Trofeos, Pochocleras, Personalizados)
+========================================================= */
+.product-tag {
+    text-decoration: none;          /* Reemplaza los style="" que estaban en el HTML */
+}
+
+.product-card-trofeos:hover { border-color: #ff9f43; }
+.product-tag-trofeos {
+    background-color: #10131a;
+    color: #ff9f43;
+    border-color: #ff9f43;
+}
+
+.product-card-pochocleras:hover { border-color: #ff5e57; }
+.product-tag-pochocleras {
+    background-color: #10131a;
+    color: #ff5e57;
+    border-color: #ff5e57;
+}
+
+.product-card-personalizados:hover { border-color: #a55eea; }
+.product-tag-personalizados {
+    background-color: #10131a;
+    color: #a55eea;
+    border-color: #a55eea;
+}
+
+/* =========================================================
+   15. RESPONSIVE (que se adapte a tablets y celulares)
+========================================================= */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .hero-logo img {
+        width: 170px;
+    }
+    .pasos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .product-card {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 550px) {
+    header nav a {
+        padding: 0 6px;
+        font-size: 0.9rem;
+    }
+    .pasos {
+        grid-template-columns: 1fr;
+    }
+    .product-card {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   16. BOTONES DE LA PORTADA
+========================================================= */
+.hero-botones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;                 /* En pantallas chicas, uno abajo del otro */
+}
+
+/* Botón con borde y sin relleno */
+.hero-boton-secundario {
+    background-color: transparent;
+    color: #4da6ff;
+    border: 2px solid #4da6ff;
+    padding: 10px 30px;
+}
+
+/* El botón "Ver catálogo completo" no usa la animación de la entrada */
+.boton-catalogo {
+    opacity: 1;
+    animation: none;
+}
+
+.centrado {
+    text-align: center;
+    margin-top: 35px;
+}
+
+/* Link de la página actual en el menú */
+header nav a.activo {
+    color: #4da6ff;
+}
+
+/* =========================================================
+   17. CATÁLOGO
+========================================================= */
+.catalogo-encabezado {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.catalogo-encabezado h1 {
+    color: #4da6ff;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+}
+
+.buscador {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #333333;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+.buscador:focus {
+    border-color: #4da6ff;          /* Se ilumina cuando escribís */
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filtro {
+    background-color: #1e1e1e;
+    color: #cccccc;
+    border: 1px solid #333333;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    cursor: pointer;                /* Manito al pasar el mouse */
+    transition: all 0.2s ease;
+}
+.filtro:hover {
+    border-color: #4da6ff;
+    color: #ffffff;
+}
+.filtro.activo {
+    background-color: #4da6ff;
+    border-color: #4da6ff;
+    color: #10131a;
+    font-weight: bold;
+}
+
+/* Grilla automática: entran tantas columnas como quepan (mínimo 250px cada una) */
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.item {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    animation: aparecer 0.5s ease-out forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-color: var(--color-categoria);
+}
+
+/* Cada categoría define su color en una "variable" de CSS */
+.item-futbol         { --color-categoria: #dbb226; }
+.item-carteles       { --color-categoria: #4da6ff; }
+.item-trofeos        { --color-categoria: #ff9f43; }
+.item-pochocleras    { --color-categoria: #ff5e57; }
+.item-personalizados { --color-categoria: #a55eea; }
+
+.item-foto {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    cursor: zoom-in;                 /* Cursor de lupa */
+}
+.item-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.item:hover .item-foto img {
+    transform: scale(1.08);          /* Zoom suave al pasar el mouse */
+}
+
+.item-zoom {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(16, 19, 26, 0.85);
+    color: #ffffff;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.item:hover .item-zoom {
+    opacity: 1;
+}
+
+.item-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;                    /* Ocupa el espacio que sobra, así los botones quedan alineados abajo */
+}
+.item-categoria {
+    color: var(--color-categoria);
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.item-info h3 {
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+.item-info p {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    flex-grow: 1;
+}
+
+.boton-whatsapp {
+    display: inline-block;
+    text-align: center;
+    background-color: #25d366;       /* Verde de WhatsApp */
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 30px;
+    margin-top: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.boton-whatsapp:hover {
+    background-color: #1ebe5b;
+    transform: scale(1.03);
+}
+
+.sin-resultados {
+    display: none;
+    text-align: center;
+    color: #aaaaaa;
+    padding: 40px 0;
+}
+
+/* =========================================================
+   18. VISOR DE FOTOS (lightbox)
+========================================================= */
+.visor {
+    position: fixed;                 /* Tapa toda la pantalla */
+    inset: 0;                        /* top, right, bottom y left en 0 */
+    background-color: rgba(0, 0, 0, 0.92);
+    z-index: 200;                    /* Por encima del header */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;            /* Oculto: no se puede tocar */
+    transition: opacity 0.3s ease;
+}
+.visor.abierto {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.visor-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    width: 100%;
+}
+.visor-contenido img {
+    max-width: 100%;
+    max-height: 62vh;                /* Como máximo el 62% del alto de la pantalla (deja lugar a las miniaturas) */
+    object-fit: contain;             /* Se ve la foto completa, sin recortar */
+    border-radius: 10px;
+}
+.visor-info {
+    text-align: center;
+    margin-top: 15px;
+}
+.visor-info p {
+    color: #cccccc;
+}
+
+.visor-flecha,
+.visor-cerrar {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.visor-flecha:hover,
+.visor-cerrar:hover {
+    background-color: #4da6ff;
+}
+.visor-flecha {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+    flex-shrink: 0;                  /* Que no se achiquen */
+}
+.visor-cerrar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+}
+
+/* =========================================================
+   19. BOTÓN FLOTANTE DE WHATSAPP
+========================================================= */
+.wa-flotante {
+    position: fixed;                 /* Queda quieto aunque bajes */
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 150;
+    animation: latido 2.5s ease-in-out infinite;
+}
+.wa-flotante:hover {
+    animation: none;
+    transform: scale(1.1);
+}
+@keyframes latido {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+    50%      { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+
+footer a {
+    color: #25d366;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* =========================================================
+   20. CATÁLOGO Y VISOR EN CELULAR
+========================================================= */
+@media (max-width: 550px) {
+    .catalogo-grid {
+        grid-template-columns: repeat(2, 1fr);   /* 2 columnas en el celular */
+        gap: 12px;
+    }
+    .item-foto {
+        height: 160px;
+    }
+    .item-info h3 {
+        font-size: 0.95rem;
+    }
+    .item-info p {
+        display: none;               /* En el celular se ve la descripción en el visor */
+    }
+    .boton-whatsapp {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+    .visor-flecha {
+        position: absolute;
+        bottom: 25px;
+    }
+    .visor-anterior  { left: 25%; }
+    .visor-siguiente { right: 25%; }
+    .visor-info {
+        margin-bottom: 70px;         /* Lugar para las flechas */
+    }
+}
+
+/* =========================================================
+   21. PRODUCTOS CON VARIAS FOTOS
+========================================================= */
+/* Cartelito "📷 3" en la tarjeta */
+.item-cantidad-fotos {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(16, 19, 26, 0.85);
+    color: #ffffff;
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: 20px;
+}
+
+/* Fila de miniaturas en el visor */
+.visor-miniaturas {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+.visor-miniaturas img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.5;
+    border: 2px solid transparent;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.visor-miniaturas img:hover {
+    opacity: 0.85;
+}
+.visor-miniaturas img.activa {
+    opacity: 1;
+    border-color: #4da6ff;          /* La foto que se está viendo */
+}
+
+/* =========================================================
+   22. AMBIENTE 3D: cuadrícula de fondo
+   Dos degradados finitos cruzados forman una grilla,
+   como la cama de una impresora o un plano técnico
+========================================================= */
+html {
+    overflow-x: clip;                /* Evita que la franja de ancho completo genere scroll de costado */
+}
+
+body {
+    background-image:
+        linear-gradient(rgba(77, 166, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77, 166, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;      /* Tamaño de cada cuadradito */
+}
+
+/* Texto chiquito arriba de los títulos */
+.mini-titulo {
+    display: block;
+    color: #4da6ff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.centrado-bloque {
+    text-align: center;
+}
+
+/* =========================================================
+   23. QUIÉNES SOMOS: mitad foto, mitad texto
+========================================================= */
+.nosotros {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* Dos columnas iguales */
+    gap: 50px;
+    align-items: center;
+    text-align: left;
+    margin: 0 0 90px;
+}
+
+.nosotros-foto {
+    position: relative;
+    height: 480px;
+    border-radius: 16px;
+    overflow: hidden;
+    /* Corte en diagonal del lado derecho */
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+.nosotros-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+/* Rayitas horizontales encima de la foto: imitan las capas de una impresión 3D */
+.nosotros-foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    pointer-events: none;
+}
+
+/* Cartelito "Imprimiendo" con un punto verde que titila */
+.nosotros-etiqueta {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 1;                      /* Por encima de las rayitas */
+    background-color: rgba(16, 19, 26, 0.85);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+.nosotros-etiqueta::before {
+    content: '●';
+    color: #25d366;
+    margin-right: 6px;
+    animation: titilar 1.2s ease-in-out infinite;
+}
+@keyframes titilar {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.2; }
+}
+
+.nosotros-texto h2 {
+    text-align: left;
+    font-size: 2.2rem;
+}
+.nosotros-texto p {
+    color: #cccccc;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+.nosotros-texto .hero-boton {
+    margin-top: 10px;
+}
+
+/* =========================================================
+   24. PASOS: línea de tiempo que se "imprime" al bajar
+========================================================= */
+.pasos {
+    position: relative;              /* Para ubicar la línea adentro */
+    grid-template-columns: repeat(5, 1fr);
+}
+
+/* La línea que une los números */
+.pasos-linea {
+    position: absolute;
+    top: 50px;                       /* A la altura del centro de los círculos */
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #4da6ff, #dbb226, #4da6ff);
+    transform: scaleX(0);            /* Empieza sin largo */
+    transform-origin: left;          /* Crece desde la izquierda */
+    transition: transform 2s ease-in-out 0.3s;
+}
+/* Cuando la sección aparece (clase "visible" del JavaScript), la línea se completa */
+#como-trabajamos.visible .pasos-linea {
+    transform: scaleX(1);
+}
+
+/* Los pasos ya no son cajas: quedan "abiertos" sobre la línea */
+.paso {
+    position: relative;
+    z-index: 1;                      /* Por encima de la línea */
+    background-color: transparent;
+    border: none;
+}
+.paso:hover {
+    transform: translateY(-5px);
+}
+.paso-numero {
+    box-shadow: 0 0 0 6px #292828;   /* Un "aro" del color del fondo que corta la línea alrededor del círculo */
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.paso:hover .paso-numero {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px #292828, 0 0 20px rgba(77, 166, 255, 0.7);
+}
+
+/* El paso de la seña resalta en dorado */
+.paso-destacado .paso-numero {
+    background-color: #dbb226;
+}
+.paso-destacado h3 {
+    color: #dbb226;
+}
+
+/* =========================================================
+   25. FRANJA CON FOTO DE FONDO (efecto parallax)
+========================================================= */
+.franja-3d {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);   /* Se escapa del ancho máximo de main y ocupa toda la pantalla */
+    margin-bottom: 80px;
+    padding: 120px 20px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(12, 16, 24, 0.55), rgba(12, 16, 24, 0.55)),   /* Capa oscura para que se lea el texto (0.55 = 55% de oscuridad) */
+        url('../img/productos/Logo_Sedema.jpg') center / cover;
+    background-attachment: fixed;    /* La foto queda quieta mientras bajás */
+    border-top: 2px solid #4da6ff;
+    border-bottom: 2px solid #4da6ff;
+}
+
+.franja-frase {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);   /* Sombra para que el texto se lea sobre la foto clara */
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+}
+.franja-frase span {
+    color: #4da6ff;
+}
+.franja-sub {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    color: #eeeeee;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* La frase se "imprime" de abajo hacia arriba cuando aparece */
+.franja-contenido.visible .franja-frase {
+    animation: imprimir 1.5s ease-out both;
+}
+
+/* =========================================================
+   26. AJUSTES PARA TABLET Y CELULAR
+========================================================= */
+@media (max-width: 900px) {
+    .nosotros {
+        grid-template-columns: 1fr;  /* Foto arriba, texto abajo */
+        gap: 25px;
+    }
+    .nosotros-foto {
+        height: 320px;
+        clip-path: none;
+    }
+    .pasos {
+        grid-template-columns: repeat(2, 1fr);   /* Repetido acá porque la regla de 5 columnas está más arriba */
+    }
+    .pasos-linea {
+        display: none;               /* En pantallas chicas los pasos van en columnas y la línea no tiene sentido */
+    }
+    .franja-3d {
+        background-attachment: scroll;   /* En celulares el "fixed" suele fallar */
+        padding: 80px 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .pasos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   27. LA N EN 3D
+   El JavaScript arma 24 capas de la imagen, una detrás de otra.
+   "preserve-3d" hace que el navegador respete esa profundidad.
+========================================================= */
+.hero-logo {
+    position: relative;
+    filter: none;                    /* El filtro aplana el 3D, así que el brillo va en la capa de adelante */
+    transform-style: preserve-3d;
+}
+
+.n3d {
+    position: relative;
+    width: 260px;
+    height: 478px;                   /* Mantiene la proporción de la imagen de la N */
+    transform-style: preserve-3d;    /* Los hijos conservan su profundidad */
+    /* Dos animaciones que no se pisan: una usa "rotate" y la otra "translate" */
+    animation: girarN 7s ease-in-out infinite alternate,
+               flotarN 4s ease-in-out infinite;
+}
+
+/* Todas las capas, una encima de otra en el mismo lugar */
+.n3d .n-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: aparecerCapa 0.4s ease-out forwards;   /* El retraso de cada capa lo pone el JavaScript */
+}
+
+/* La capa de adelante brilla en celeste */
+.n3d .n-frente {
+    filter: drop-shadow(0 0 18px rgba(77, 166, 255, 0.6));
+}
+
+@keyframes aparecerCapa {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Gira de un lado al otro (eje Y = vertical) */
+@keyframes girarN {
+    from { rotate: y -35deg; }
+    to   { rotate: y 35deg; }
+}
+
+/* Sube y baja */
+@keyframes flotarN {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -18px; }
+}
+
+/* Sombra en el piso: un óvalo oscuro y borroso acostado debajo de la N */
+.n-sombra {
+    position: absolute;
+    left: 50%;
+    bottom: -45px;
+    width: 240px;
+    height: 90px;
+    margin-left: -120px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(4px);
+    transform: rotateX(75deg);       /* La acuesta en el piso */
+    animation: sombraN 4s ease-in-out infinite;   /* Mismo ritmo que flotarN */
+}
+
+/* Cuando la N sube, la sombra se achica y se aclara */
+@keyframes sombraN {
+    0%, 100% { scale: 1;   opacity: 1; }
+    50%      { scale: 0.75; opacity: 0.6; }
+}
+
+@media (max-width: 900px) {
+    .n3d {
+        width: 170px;
+        height: 313px;
+    }
+    .n-sombra {
+        width: 160px;
+        margin-left: -80px;
+        bottom: -35px;
+    }
+}
+
+/* =========================================================
+   28. TÍTULO QUE SE "IMPRIME" CAPA POR CAPA
+========================================================= */
+.titulo-impresion {
+    position: relative;
+    display: inline-block;
+    /* Después de imprimirse, el título flota suave */
+    animation: flotarTitulo 5s ease-in-out 3s infinite;
+}
+
+.hero-titulo {
+    opacity: 1;
+    /* steps(14) hace que avance a saltitos: se ven las "capas" */
+    animation: imprimirTexto 1.6s steps(14) 1s both;
+}
+@keyframes imprimirTexto {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* La boquilla: una línea brillante que sube mientras se imprime el título */
+.boquilla {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 0 8px #4da6ff, 0 0 20px #4da6ff, 0 0 40px #4da6ff;
+    opacity: 0;
+    animation: moverBoquilla 1.6s steps(14) 1s both;
+}
+@keyframes moverBoquilla {
+    0%   { bottom: 0;    opacity: 1; }
+    99%  { bottom: 100%; opacity: 1; }
+    100% { bottom: 100%; opacity: 0; }   /* Al terminar, desaparece */
+}
+
+@keyframes flotarTitulo {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -8px; }
+}
+
+/* Slogan que se escribe letra por letra */
+.hero-slogan {
+    opacity: 1;
+    animation: none;
+    min-height: 1.6em;               /* Reserva el lugar aunque todavía esté vacío */
+}
+/* Cursor parpadeante mientras escribe */
+.hero-slogan.escribiendo::after {
+    content: '▌';
+    color: #4da6ff;
+    margin-left: 4px;
+    animation: titilar 0.8s step-end infinite;
+}
+.hero-slogan.terminado::after {
+    content: '';
+}
+
+/* Los botones aparecen al final */
+.hero-boton {
+    animation-delay: 3.8s;
+}
+.boton-catalogo {
+    animation: none;
+}
+
+/* =========================================================
+   29. CUBITOS 3D FLOTANDO EN LA PORTADA
+========================================================= */
+.cubos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;            /* No molestan al mouse */
+    z-index: 0;
+}
+.hero-logo,
+.hero-texto {
+    position: relative;
+    z-index: 1;                      /* La N y el texto, por encima de los cubitos */
+}
+
+.cubo {
+    position: absolute;
+    width: var(--tam);
+    height: var(--tam);
+    transform-style: preserve-3d;
+    opacity: 0.5;
+    animation-name: girarCubo, flotarCubo;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+}
+
+/* Cada cara: un cuadrado con borde celeste */
+.cara {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(77, 166, 255, 0.7);
+    background-color: rgba(77, 166, 255, 0.06);
+}
+/* Mueve cada cara a su lugar: rota y la empuja la mitad del tamaño hacia afuera */
+.cara-frente    { transform: translateZ(calc(var(--tam) / 2)); }
+.cara-atras     { transform: rotateY(180deg) translateZ(calc(var(--tam) / 2)); }
+.cara-derecha   { transform: rotateY(90deg)  translateZ(calc(var(--tam) / 2)); }
+.cara-izquierda { transform: rotateY(-90deg) translateZ(calc(var(--tam) / 2)); }
+.cara-arriba    { transform: rotateX(90deg)  translateZ(calc(var(--tam) / 2)); }
+.cara-abajo     { transform: rotateX(-90deg) translateZ(calc(var(--tam) / 2)); }
+
+@keyframes girarCubo {
+    from { rotate: 1 1 0 0deg; }     /* Gira en diagonal */
+    to   { rotate: 1 1 0 360deg; }
+}
+@keyframes flotarCubo {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -40px; }
+}
+
+/* =========================================================
+   30. INSTAGRAM
+========================================================= */
+.ig-flotante {
+    position: fixed;
+    bottom: 100px;                   /* Arriba del de WhatsApp */
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);   /* Colores de Instagram */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 150;
+    transition: transform 0.2s ease;
+}
+.ig-flotante:hover {
+    transform: scale(1.1);
+}
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+footer a.ig-texto {
+    color: #ee2a7b;
+}
+
+@media (max-width: 550px) {
+    .wa-flotante {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 18px;
+        right: 18px;
+    }
+    .ig-flotante {
+        width: 42px;
+        height: 42px;
+        font-size: 1.15rem;
+        bottom: 78px;
+        right: 22px;
+    }
+}
+
+/* =========================================================
+   31. MATERIALES (PLA y PETG)
+========================================================= */
+.materiales {
+    margin-bottom: 80px;
+}
+
+.materiales-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    perspective: 1000px;             /* Para el efecto 3D al pasar el mouse */
+}
+
+.material {
+    --color-material: #4da6ff;       /* Cada tarjeta cambia este color abajo */
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-top: 4px solid var(--color-material);
+    border-radius: 14px;
+    padding: 28px;
+    transition: opacity 0.8s ease, translate 0.8s ease,
+                transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.material-pla  { --color-material: #4da6ff; }   /* Celeste para interior */
+.material-petg { --color-material: #ff9f43; }   /* Naranja (sol) para exterior */
+
+/* Al pasar el mouse la tarjeta se inclina en 3D y se ilumina con su color */
+.material-pla:hover {
+    transform: rotateY(6deg) translateY(-6px);
+}
+.material-petg:hover {
+    transform: rotateY(-6deg) translateY(-6px);
+}
+.material:hover {
+    border-color: var(--color-material);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px color-mix(in srgb, var(--color-material) 35%, transparent);
+}
+
+.material-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* La sigla grande con efecto de "capas" (varias sombras corridas) */
+.material-sigla {
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-material);
+    text-shadow:
+        2px 2px 0 rgba(0, 0, 0, 0.5),
+        4px 4px 0 rgba(0, 0, 0, 0.35),
+        6px 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+.material-etiqueta {
+    background-color: color-mix(in srgb, var(--color-material) 15%, transparent);
+    color: var(--color-material);
+    border: 1px solid var(--color-material);
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+.material h3 {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.material-desc {
+    color: #cccccc;
+    margin-bottom: 15px;
+}
+
+.material-lista {
+    list-style: none;                /* Saca los puntitos de la lista */
+    margin-bottom: 18px;
+}
+.material-lista li {
+    padding: 6px 0;
+    border-bottom: 1px dashed #333333;
+    color: #dddddd;
+}
+
+.material-ideal {
+    background-color: #141414;
+    border-left: 3px solid var(--color-material);
+    padding: 10px 14px;
+    border-radius: 6px;
+    color: #cccccc;
+    font-size: 0.95rem;
+}
+.material-ideal strong {
+    color: var(--color-material);
+}
+
+.materiales-nota {
+    text-align: center;
+    margin-top: 30px;
+    color: #aaaaaa;
+}
+.materiales-nota a {
+    color: #25d366;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .materiales-grid {
+        grid-template-columns: 1fr;
+    }
+}
