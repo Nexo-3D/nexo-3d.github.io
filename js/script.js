@@ -19,7 +19,7 @@ document.querySelectorAll('.ig-link').forEach((link) => {
 });
 
 // Completa todos los botones y links de WhatsApp de la página
-document.querySelectorAll('.wa-flotante, .wa-link').forEach((boton) => {
+document.querySelectorAll('.wa-flotante, .wa-link, .wa-flotante-barra').forEach((boton) => {
     boton.href = linkWhatsapp('¡Hola Nexo 3D! Quería hacer una consulta.');
 });
 
@@ -163,4 +163,40 @@ if (cubos) {
 
         cubos.appendChild(cubo);
     }
+}
+
+// =========================================================
+// 5. BARRA INFERIOR (celular): marca la sección que estás mirando
+// =========================================================
+const itemsBarra = document.querySelectorAll('.barra-item[data-seccion]');
+
+// Qué sección de la página corresponde a cada botón de la barra
+const seccionesBarra = {
+    inicio: document.getElementById('hero'),
+    proceso: document.getElementById('como-trabajamos'),
+    materiales: document.getElementById('materiales'),
+};
+
+// Solo en la portada (en el catálogo no existe "hero", y ahí queda marcado "Catálogo")
+if (seccionesBarra.inicio) {
+    function marcarBoton(nombre) {
+        itemsBarra.forEach((item) => {
+            item.classList.toggle('activo', item.dataset.seccion === nombre);
+        });
+    }
+
+    // El observador avisa qué sección cruza la mitad de la pantalla
+    const observadorBarra = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+                const nombre = Object.keys(seccionesBarra)
+                    .find((clave) => seccionesBarra[clave] === entrada.target);
+                marcarBoton(nombre);
+            }
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });   // Una "línea" en el medio de la pantalla
+
+    Object.values(seccionesBarra).forEach((seccion) => {
+        if (seccion) observadorBarra.observe(seccion);
+    });
 }

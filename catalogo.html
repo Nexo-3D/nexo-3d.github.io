@@ -74,6 +74,30 @@
         <button class="visor-flecha visor-siguiente" id="visorSiguiente" aria-label="Siguiente">›</button>
     </div>
 
+    <!-- BARRA DE NAVEGACIÓN INFERIOR: solo se ve en el celular -->
+    <nav class="barra-inferior" aria-label="Navegación principal">
+        <a href="index.html" class="barra-item" data-seccion="inicio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>
+            <span>Inicio</span>
+        </a>
+        <a href="catalogo.html" class="barra-item activo" data-seccion="catalogo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            <span>Catálogo</span>
+        </a>
+        <a href="index.html#como-trabajamos" class="barra-item" data-seccion="proceso">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/></svg>
+            <span>Proceso</span>
+        </a>
+        <a href="index.html#materiales" class="barra-item" data-seccion="materiales">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg>
+            <span>Materiales</span>
+        </a>
+        <a class="barra-item barra-whatsapp wa-flotante-barra" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 21l1.6-4.4A8.5 8.5 0 1 1 20.5 12Z"/><path d="M9 9.5c.3 2.3 2.2 4.3 4.6 4.8l1-1.1 1.8.8"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
     <!-- Botones flotantes de Instagram y WhatsApp -->
     <a class="ig-flotante ig-link" target="_blank" aria-label="Seguinos en Instagram">📷</a>
     <a class="wa-flotante" target="_blank" aria-label="Escribinos por WhatsApp">💬</a>

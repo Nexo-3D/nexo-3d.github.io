@@ -1451,3 +1451,105 @@ footer a.ig-texto {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   32. BARRA DE NAVEGACIÓN INFERIOR (solo celular)
+   Una "píldora" de vidrio esmerilado fija abajo, al alcance del pulgar
+========================================================= */
+.barra-inferior {
+    display: none;                   /* En la computadora no se muestra */
+}
+
+@media (max-width: 768px) {
+
+    .barra-inferior {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        bottom: 14px;
+        left: 50%;
+        translate: -50% 0;           /* La centra */
+        width: calc(100% - 28px);
+        max-width: 480px;
+        height: 66px;
+        padding: 0 6px;
+        border-radius: 33px;
+        background-color: rgba(16, 19, 26, 0.72);
+        backdrop-filter: blur(14px); /* Desenfoca lo que pasa por detrás: efecto vidrio */
+        -webkit-backdrop-filter: blur(14px);   /* Lo mismo para iPhone */
+        border: 1px solid rgba(77, 166, 255, 0.25);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        z-index: 160;
+    }
+
+    .barra-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 58px;
+        height: 52px;
+        border-radius: 26px;
+        color: #9aa4b2;
+        text-decoration: none;
+        font-size: 0.62rem;
+        font-weight: bold;
+        transition: color 0.25s ease, background-color 0.25s ease, transform 0.15s ease;
+        -webkit-tap-highlight-color: transparent;   /* Saca el recuadro gris al tocar en el celular */
+    }
+
+    .barra-item svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;        /* El ícono toma el mismo color que el texto */
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.25s ease;
+    }
+
+    /* Al tocar, se achica un poquito, como un botón físico */
+    .barra-item:active {
+        transform: scale(0.9);
+    }
+
+    /* El botón de la sección actual */
+    .barra-item.activo {
+        color: #4da6ff;
+        background-color: rgba(77, 166, 255, 0.14);
+    }
+    .barra-item.activo svg {
+        transform: translateY(-2px);
+    }
+
+    .barra-whatsapp {
+        color: #25d366;
+    }
+
+    /* Arriba solo queda el logo: el menú ahora está en la barra */
+    header nav {
+        display: none;
+    }
+    header,
+    header.scrolled {
+        padding: 8px 20px;
+    }
+
+    /* El botón flotante de WhatsApp ya está en la barra */
+    .wa-flotante {
+        display: none;
+    }
+    /* El de Instagram sube para quedar arriba de la barra */
+    .ig-flotante {
+        bottom: 96px;
+        right: 18px;
+    }
+
+    /* Espacio al final para que la barra no tape el pie de página */
+    body {
+        padding-bottom: 95px;
+    }
+}
